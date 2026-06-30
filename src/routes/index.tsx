@@ -479,7 +479,7 @@ function Contact() {
     name: "",
     email: "",
     phone: "",
-    program: "Fashion Design",
+    program: "Level 1 — 1 Month (Full day)",
     message: "",
   });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
