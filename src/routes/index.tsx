@@ -519,7 +519,7 @@ function Contact() {
       const data = await res.json().catch(() => ({}));
       if (res.ok && (data.success === "true" || data.success === true)) {
         setStatus("sent");
-        setForm({ name: "", email: "", phone: "", program: "Fashion Design", message: "" });
+        setForm({ name: "", email: "", phone: "", program: "Level 1 — 1 Month (Full day)", message: "" });
       } else {
         setStatus("error");
         setError("Could not send right now. Please WhatsApp or call us instead.");
