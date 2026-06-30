@@ -67,7 +67,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Fashtex Fashion Design School in Addis Ababa offers nationally accredited Level 2 training in Fashion Design and Fashion Styling. Apply today.",
       },
       { name: "author", content: "Fashtex Fashion Design School" },
-      { property: "og:title", content: "Fashtex Fashion Design School" },
+      { property: "og:title", content: "Fashtex Fashion Design School — Addis Ababa" },
       {
         property: "og:description",
         content: "Ethiopia's home for Fashion Design and Fashion Styling. National Level 2 accredited.",
@@ -75,6 +75,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Fashtex Fashion Design School" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Fashtex Fashion Design School — Addis Ababa" },
+      { name: "description", content: "Fashtex Style Hub is a professional website for a fashion school in Addis Ababa, Ethiopia." },
+      { property: "og:description", content: "Fashtex Style Hub is a professional website for a fashion school in Addis Ababa, Ethiopia." },
+      { name: "twitter:description", content: "Fashtex Style Hub is a professional website for a fashion school in Addis Ababa, Ethiopia." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/f53a14b4-375b-46f1-8ead-9536e8c335b3/id-preview-543bc013--6b79cf9b-3315-4385-bd26-eeff463aa9a1.lovable.app-1782835272833.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/f53a14b4-375b-46f1-8ead-9536e8c335b3/id-preview-543bc013--6b79cf9b-3315-4385-bd26-eeff463aa9a1.lovable.app-1782835272833.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
