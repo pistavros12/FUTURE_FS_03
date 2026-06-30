@@ -36,9 +36,9 @@ const graduatesImg = graduatesAsset.url;
 
 // ── Configuration ────────────────────────────────────────────────────────────
 const ADMIN_EMAIL = "pistavrosbegashaw@gmail.com";
-const WHATSAPP_NUMBER = "251900000000";
-const PHONE_DISPLAY = "+251 900 000 000";
-const ADDRESS = "Addis Ababa, Ethiopia";
+const WHATSAPP_NUMBER = "251976769913";
+const PHONE_DISPLAY = "+251 9 7676 9913";
+const ADDRESS = "Megenagna, Genet Commercial Center, 6th Floor, Office 606/607, Addis Ababa";
 
 export const Route = createFileRoute("/")({
   head: () => ({
