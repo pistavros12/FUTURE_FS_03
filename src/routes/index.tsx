@@ -285,38 +285,66 @@ function Programs() {
   const items = [
     {
       icon: Scissors,
-      title: "Fashion Design",
-      duration: "12 Months",
-      text: "Sketching, pattern making, draping, garment construction, and your first full collection.",
+      title: "Level 1",
+      duration: "1 Month",
+      schedule: "Full day",
+      text: "Intensive foundation in garment sewing — machine handling, basic stitches, and your first finished pieces.",
+    },
+    {
+      icon: Scissors,
+      title: "Level 2",
+      duration: "2 Months",
+      schedule: "Half day",
+      text: "Pattern reading, measurement, cutting and construction of everyday garments at a steady pace.",
+    },
+    {
+      icon: Scissors,
+      title: "Level 3",
+      duration: "3 Months",
+      schedule: "3 days / week · Half day",
+      text: "Advanced techniques, finishing, and production-ready work — ideal alongside school or another job.",
     },
     {
       icon: Sparkles,
-      title: "Fashion Styling",
+      title: "Extended Program",
       duration: "6 Months",
-      text: "Editorial and personal styling, wardrobe direction, photoshoot work, and brand collaboration.",
+      schedule: "Flexible schedule",
+      text: "A deeper track combining design, pattern making and full garment construction across multiple styles.",
+    },
+    {
+      icon: GraduationCap,
+      title: "Advanced Program",
+      duration: "1 Year",
+      schedule: "Flexible schedule",
+      text: "Our most complete training — design, styling, tailoring and a graduation collection ready for the industry.",
     },
   ];
 
   return (
     <section id="programs" className="py-24 md:py-32 bg-secondary/40">
       <div className="mx-auto max-w-7xl px-6">
-        <SectionTitle kicker="Our Programs" title={<>Two paths, <span className="italic text-gold">one craft.</span></>} />
+        <SectionTitle kicker="Garment Sewing Training" title={<>Get a profession that <span className="italic text-gold">gets you hired.</span></>} />
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <p className="text-center text-muted-foreground max-w-2xl mx-auto -mt-8 mb-14">
+          Choose the schedule that fits your life. All programs are taught at our Megenagna studio and lead to a Fashtex certificate.
+        </p>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {items.map((p) => (
             <div
               key={p.title}
-              className="group relative bg-card border border-border hover:border-gold transition-all duration-500 p-10 md:p-12"
+              className="group relative bg-card border border-border hover:border-gold transition-all duration-500 p-8"
             >
-              <p.icon className="h-8 w-8 text-gold" />
-              <p className="mt-6 text-[10px] uppercase tracking-[0.3em] text-muted-foreground">{p.duration}</p>
-              <h3 className="mt-2 font-display text-3xl">{p.title}</h3>
-              <p className="mt-4 text-muted-foreground leading-relaxed">{p.text}</p>
+              <p.icon className="h-7 w-7 text-gold" />
+              <p className="mt-5 text-[10px] uppercase tracking-[0.3em] text-muted-foreground">{p.duration}</p>
+              <h3 className="mt-2 font-display text-2xl">{p.title}</h3>
+              <p className="mt-1 text-xs uppercase tracking-[0.2em] text-gold/80">{p.schedule}</p>
+              <p className="mt-4 text-sm text-muted-foreground leading-relaxed">{p.text}</p>
               <button
                 onClick={() => scrollTo("contact")}
-                className="mt-8 inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-gold border-b border-gold/40 pb-1 hover:gap-3 transition-all"
+                className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-gold border-b border-gold/40 pb-1 hover:gap-3 transition-all"
               >
-                Apply Now <ArrowRight className="h-3.5 w-3.5" />
+                Register <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
           ))}
