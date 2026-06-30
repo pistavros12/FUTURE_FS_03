@@ -24,22 +24,19 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-import logo from "@/assets/logo.png";
-import heroImg from "@/assets/hero.jpg";
-import graduatesImg from "@/assets/graduates.jpg";
-import studioImg from "@/assets/studio.jpg";
-import g1 from "@/assets/gallery-1.jpg";
-import g2 from "@/assets/gallery-2.jpg";
-import g3 from "@/assets/gallery-3.jpg";
-import g4 from "@/assets/gallery-4.jpg";
-import g5 from "@/assets/gallery-5.jpg";
-import g6 from "@/assets/gallery-6.jpg";
+import logoAsset from "@/assets/logo.png.asset.json";
+import studioAsset from "@/assets/studio.png.asset.json";
+import graduatesAsset from "@/assets/graduates.png.asset.json";
 
 import { useTheme } from "@/hooks/use-theme";
 
+const logo = logoAsset.url;
+const studioImg = studioAsset.url;
+const graduatesImg = graduatesAsset.url;
+
 // ── Configuration ────────────────────────────────────────────────────────────
-const ADMIN_EMAIL = "info@fashtex.et"; // change to your real email anytime
-const WHATSAPP_NUMBER = "251900000000"; // +251 900 000 000
+const ADMIN_EMAIL = "pistavrosbegashaw@gmail.com";
+const WHATSAPP_NUMBER = "251900000000";
 const PHONE_DISPLAY = "+251 900 000 000";
 const ADDRESS = "Addis Ababa, Ethiopia";
 
@@ -55,8 +52,10 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Fashtex Fashion Design School" },
       {
         property: "og:description",
-        content: "Nationally accredited Level 2 training in Fashion Design and Fashion Styling, Addis Ababa.",
+        content:
+          "Nationally accredited Level 2 training in Fashion Design and Fashion Styling, Addis Ababa.",
       },
+      { property: "og:image", content: graduatesAsset.url },
       { property: "og:url", content: "/" },
     ],
     links: [{ rel: "canonical", href: "/" }],
@@ -68,7 +67,6 @@ const NAV = [
   { label: "Home", id: "home" },
   { label: "About", id: "about" },
   { label: "Programs", id: "programs" },
-  { label: "Gallery", id: "gallery" },
   { label: "Testimonials", id: "testimonials" },
   { label: "Contact", id: "contact" },
 ];
@@ -77,8 +75,6 @@ function scrollTo(id: string) {
   const el = document.getElementById(id);
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
-
-// ── Components ───────────────────────────────────────────────────────────────
 
 function Navbar() {
   const { theme, toggle } = useTheme();
@@ -107,7 +103,7 @@ function Navbar() {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:py-5">
         <button onClick={() => onNav("home")} className="flex items-center gap-3">
-          <img src={logo} alt="Fashtex Fashion Design School logo" className="h-10 w-10 md:h-12 md:w-12 object-contain" width={48} height={48} />
+          <img src={logo} alt="Fashtex Fashion Design School logo" className="h-10 w-auto md:h-12 object-contain bg-white rounded px-2 py-1" />
           <span className="hidden sm:block text-base md:text-lg font-display tracking-[0.2em] uppercase">
             Fashtex
           </span>
@@ -149,7 +145,6 @@ function Navbar() {
         </div>
       </div>
 
-      {/* Mobile menu */}
       <div
         className={`lg:hidden overflow-hidden bg-background/95 backdrop-blur-md border-b border-border transition-[max-height] duration-500 ${
           open ? "max-h-96" : "max-h-0"
@@ -181,19 +176,17 @@ function Hero() {
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
       <img
-        src={heroImg}
-        alt="Model in flowing gown on a golden-lit runway"
+        src={graduatesImg}
+        alt="Fashtex graduates at their graduation ceremony"
         className="absolute inset-0 h-full w-full object-cover"
-        width={1920}
-        height={1280}
       />
       <div className="absolute inset-0 bg-black/65" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/60" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/60" />
 
       <div className="relative mx-auto max-w-5xl px-6 text-center text-white py-32 md:py-40">
         <p className="fade-up text-[11px] uppercase tracking-[0.4em] text-gold">
           <span className="gold-rule mr-4 align-middle" />
-          Addis Ababa · Est. 2024
+          Addis Ababa · Fashtex
           <span className="gold-rule ml-4 align-middle" />
         </p>
         <h1 className="fade-up mt-8 font-display text-4xl sm:text-6xl md:text-7xl leading-[1.05]" style={{ animationDelay: "0.15s" }}>
@@ -201,7 +194,7 @@ function Hero() {
           <span className="italic text-gold">Build Your Career.</span>
         </h1>
         <p className="fade-up mt-8 text-base md:text-lg text-white/80 max-w-2xl mx-auto font-light" style={{ animationDelay: "0.3s" }}>
-          Ethiopia's premier Fashion Design and Styling academy — nationally accredited at Level 2, taught by working designers.
+          Ethiopia's premier Fashion Design and Styling school — nationally accredited at Level 2, taught by working designers.
         </p>
         <div className="fade-up mt-10 flex flex-col sm:flex-row items-center justify-center gap-4" style={{ animationDelay: "0.45s" }}>
           <button
@@ -217,10 +210,6 @@ function Hero() {
             Apply Now
           </button>
         </div>
-      </div>
-
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/60 text-[10px] uppercase tracking-[0.4em]">
-        Scroll
       </div>
     </section>
   );
@@ -242,7 +231,7 @@ function SectionTitle({ kicker, title }: { kicker: string; title: React.ReactNod
 function About() {
   const highlights = [
     { icon: GraduationCap, title: "Expert Instructors", text: "Working designers and stylists who teach what the industry actually does." },
-    { icon: Building2, title: "Modern Studio", text: "A fully equipped atelier with sewing machines, mannequins, and a styling space." },
+    { icon: Building2, title: "Real Studio", text: "A fully equipped workshop with industrial sewing machines and a styling space." },
     { icon: Users, title: "Industry Network", text: "Connections to Ethiopian designers, brands, and photoshoot crews." },
   ];
 
@@ -277,11 +266,9 @@ function About() {
 
         <div className="relative">
           <img
-            src={graduatesImg}
-            alt="Fashtex graduates in couture they designed"
+            src={studioImg}
+            alt="Fashtex training studio with industrial sewing machines"
             loading="lazy"
-            width={1280}
-            height={1600}
             className="w-full h-[520px] md:h-[640px] object-cover"
           />
           <div className="absolute -bottom-6 -left-6 hidden md:block border border-gold bg-background px-6 py-4">
@@ -329,7 +316,7 @@ function Programs() {
                 onClick={() => scrollTo("contact")}
                 className="mt-8 inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-gold border-b border-gold/40 pb-1 hover:gap-3 transition-all"
               >
-                Learn More <ArrowRight className="h-3.5 w-3.5" />
+                Apply Now <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
           ))}
@@ -365,45 +352,6 @@ function WhyChoose() {
   );
 }
 
-function Gallery() {
-  const imgs = [
-    { src: g1, alt: "Hand-sketching a fashion illustration" },
-    { src: g2, alt: "Model in gold and black couture gown" },
-    { src: studioImg, alt: "Fashtex design studio with students at work" },
-    { src: g4, alt: "Stylist working on set during a fashion shoot" },
-    { src: g5, alt: "Student cutting a pattern in the atelier" },
-    { src: g6, alt: "Runway finale with multiple models" },
-    { src: g3, alt: "Gold silk draped on a tailor's mannequin" },
-    { src: graduatesImg, alt: "Fashtex graduates portrait" },
-  ];
-
-  return (
-    <section id="gallery" className="py-24 md:py-32 bg-secondary/40">
-      <div className="mx-auto max-w-7xl px-6">
-        <SectionTitle kicker="Gallery" title={<>From our studio <span className="italic text-gold">to the runway.</span></>} />
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 md:gap-3">
-          {imgs.map((img, i) => (
-            <div
-              key={i}
-              className={`relative overflow-hidden group ${
-                i === 2 ? "col-span-2 row-span-2 md:col-span-2 md:row-span-2" : ""
-              }`}
-            >
-              <img
-                src={img.src}
-                alt={img.alt}
-                loading="lazy"
-                className={`w-full ${i === 2 ? "h-full min-h-[400px]" : "h-56 md:h-64"} object-cover transition-transform duration-700 group-hover:scale-110`}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Testimonials() {
   const reviews = [
     {
@@ -424,7 +372,7 @@ function Testimonials() {
   ];
 
   return (
-    <section id="testimonials" className="py-24 md:py-32">
+    <section id="testimonials" className="py-24 md:py-32 bg-secondary/40">
       <div className="mx-auto max-w-7xl px-6">
         <SectionTitle kicker="Testimonials" title={<>Words from <span className="italic text-gold">our graduates.</span></>} />
         <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
@@ -466,7 +414,7 @@ function Admission() {
   ];
 
   return (
-    <section className="py-24 md:py-32 bg-secondary/40">
+    <section className="py-24 md:py-32">
       <div className="mx-auto max-w-4xl px-6 text-center">
         <p className="text-[11px] uppercase tracking-[0.4em] text-gold">
           <span className="gold-rule mr-4 align-middle" />
@@ -506,39 +454,56 @@ function Contact() {
     program: "Fashion Design",
     message: "",
   });
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
 
-  const update = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
-    setForm({ ...form, [k]: e.target.value });
+  const update = (k: keyof typeof form) =>
+    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+      setForm({ ...form, [k]: e.target.value });
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
 
-    // Simple validation
     if (form.name.trim().length < 2) return setError("Please enter your full name.");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) return setError("Please enter a valid email.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()))
+      return setError("Please enter a valid email.");
     if (form.message.trim().length < 5) return setError("Please write a short message.");
 
-    const subject = `New Application — ${form.program} (${form.name})`;
-    const body = [
-      `Name: ${form.name}`,
-      `Email: ${form.email}`,
-      `Phone: ${form.phone || "—"}`,
-      `Program of Interest: ${form.program}`,
-      ``,
-      `Message:`,
-      form.message,
-    ].join("\n");
+    setStatus("sending");
 
-    const mailto = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.location.href = mailto;
-    setSent(true);
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${ADMIN_EMAIL}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          phone: form.phone || "—",
+          program: form.program,
+          message: form.message,
+          _subject: `New Fashtex Application — ${form.program} (${form.name})`,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && (data.success === "true" || data.success === true)) {
+        setStatus("sent");
+        setForm({ name: "", email: "", phone: "", program: "Fashion Design", message: "" });
+      } else {
+        setStatus("error");
+        setError("Could not send right now. Please WhatsApp or call us instead.");
+      }
+    } catch {
+      setStatus("error");
+      setError("Network error. Please WhatsApp or call us instead.");
+    }
   };
 
   return (
-    <section id="contact" className="py-24 md:py-32">
+    <section id="contact" className="py-24 md:py-32 bg-secondary/40">
       <div className="mx-auto max-w-7xl px-6">
         <SectionTitle kicker="Contact" title={<>Get in <span className="italic text-gold">touch.</span></>} />
 
@@ -568,17 +533,18 @@ function Contact() {
             </Field>
 
             {error && <p className="text-sm text-destructive">{error}</p>}
-            {sent && (
+            {status === "sent" && (
               <p className="text-sm text-gold">
-                Your email client has opened with your application. Just hit send and we'll be in touch.
+                Thank you — your application has been sent. We'll be in touch shortly.
               </p>
             )}
 
             <button
               type="submit"
-              className="w-full sm:w-auto border border-gold bg-gold px-8 py-4 text-xs uppercase tracking-[0.3em] text-gold-foreground hover:bg-transparent hover:text-gold transition-colors"
+              disabled={status === "sending"}
+              className="w-full sm:w-auto border border-gold bg-gold px-8 py-4 text-xs uppercase tracking-[0.3em] text-gold-foreground hover:bg-transparent hover:text-gold transition-colors disabled:opacity-60"
             >
-              Submit Application
+              {status === "sending" ? "Sending…" : "Submit Application"}
             </button>
           </form>
 
@@ -624,7 +590,7 @@ function InfoRow({ icon: Icon, label, value, href }: { icon: typeof MapPin; labe
       <Icon className="h-5 w-5 text-gold mt-0.5 flex-shrink-0" />
       <div>
         <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">{label}</p>
-        <p className="mt-1 text-sm">{value}</p>
+        <p className="mt-1 text-sm break-all">{value}</p>
       </div>
     </div>
   );
@@ -638,11 +604,11 @@ function Footer() {
         <div className="grid md:grid-cols-3 gap-10">
           <div>
             <div className="flex items-center gap-3">
-              <img src={logo} alt="" className="h-10 w-10 object-contain" width={40} height={40} />
+              <img src={logo} alt="" className="h-10 w-auto object-contain bg-white rounded px-2 py-1" />
               <span className="font-display tracking-[0.2em] uppercase">Fashtex</span>
             </div>
             <p className="mt-4 text-sm text-muted-foreground italic font-display">
-              Empowering Ethiopian Fashion Since 2024.
+              Empowering Ethiopian Fashion.
             </p>
           </div>
 
@@ -688,17 +654,15 @@ function Footer() {
 
 function FloatingActions() {
   return (
-    <>
-      <a
-        href={`https://wa.me/${WHATSAPP_NUMBER}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="WhatsApp"
-        className="fixed bottom-6 right-6 z-40 bg-[#25D366] text-white rounded-full p-4 shadow-lg hover:scale-110 transition-transform"
-      >
-        <MessageCircle className="h-6 w-6" />
-      </a>
-    </>
+    <a
+      href={`https://wa.me/${WHATSAPP_NUMBER}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="WhatsApp"
+      className="fixed bottom-6 right-6 z-40 bg-[#25D366] text-white rounded-full p-4 shadow-lg hover:scale-110 transition-transform"
+    >
+      <MessageCircle className="h-6 w-6" />
+    </a>
   );
 }
 
@@ -711,7 +675,6 @@ function HomePage() {
         <About />
         <Programs />
         <WhyChoose />
-        <Gallery />
         <Testimonials />
         <Admission />
         <Contact />
