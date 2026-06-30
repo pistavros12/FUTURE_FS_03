@@ -551,8 +551,11 @@ function Contact() {
               </Field>
               <Field label="Program of Interest">
                 <select value={form.program} onChange={update("program")} className={inputCls}>
-                  <option>Fashion Design</option>
-                  <option>Fashion Styling</option>
+                  <option>Level 1 — 1 Month (Full day)</option>
+                  <option>Level 2 — 2 Months (Half day)</option>
+                  <option>Level 3 — 3 Months (3 days/week)</option>
+                  <option>Extended Program — 6 Months</option>
+                  <option>Advanced Program — 1 Year</option>
                 </select>
               </Field>
             </div>
